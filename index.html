@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103c36">
+  <meta name="description" content="صلاتي الآن، مواقيت الصلاة واتجاه القبلة والجدول الشهري حسب موقعك.">
+  <title>salati4now | مواقيت الصلاة</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="prayers.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="صلاتي الآن، الرئيسية">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M31 7a18 18 0 1 0 10 28A17 17 0 0 1 31 7Z" fill="currentColor"/><path d="m36 9 1.5 4.5L42 15l-4.5 1.5L36 21l-1.5-4.5L30 15l4.5-1.5Z" fill="currentColor"/></svg></span>
+        <span dir="ltr">salati<span class="accent">4</span>now</span>
+      </a>
+      <nav aria-label="القائمة الرئيسية">
+        <a class="navlink active" href="#home">الرئيسية</a>
+        <a class="navlink" href="#monthly">الجدول الشهري</a>
+        <a class="navlink" href="#qibla">القبلة</a>
+      </nav>
+      <button class="icon-button" id="settingsOpen" aria-label="الإعدادات" title="الإعدادات">⚙</button>
+    </div>
+  </header>
+  <main class="wrap" id="home">
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <pattern id="tiles" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M24 0 48 24 24 48 0 24Z M0 0 48 48 M48 0 0 48" fill="none" stroke="#e3c585" stroke-width=".65" opacity=".2"/></pattern>
+            <linearGradient id="sil" x2="0" y2="1"><stop stop-color="#d4b578"/><stop offset="1" stop-color="#6f7952"/></linearGradient>
+          </defs>
+          <rect width="520" height="300" fill="url(#tiles)"/>
+          <circle cx="259" cy="112" r="70" fill="#e9cb87" opacity=".12"/>
+          <circle cx="259" cy="112" r="56" fill="#e9cb87" opacity=".2"/>
+          <path d="M263 56a52 52 0 1 0 47 77 48 48 0 0 1-47-77Z" fill="#ebcb88"/>
+          <g fill="#f5d99e"><path d="m145 47 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m372 72 1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5Z"/><circle cx="195" cy="30" r="2"/><circle cx="331" cy="33" r="2"/><circle cx="405" cy="112" r="2"/></g>
+          <g fill="url(#sil)">
+            <path d="M25 273h470v27H25z M100 234h320v45H100z M164 208h191v34H164z"/>
+            <path d="M172 207c0-28 27-46 72-63l14-13 14 13c45 17 72 35 72 63Z"/>
+            <path d="M255 131v-13h5v13z M108 231c0-16 14-27 37-37l7-8 7 8c23 10 37 21 37 37Z M324 231c0-16 14-27 37-37l7-8 7 8c23 10 37 21 37 37Z"/>
+            <path d="M71 261v-92h20v92z M66 169h30v-7H66z M71 160v-25h20v25z M69 135l12-21 12 21z M79 114v-10h4v10z M431 261v-92h20v92z M426 169h30v-7h-30z M431 160v-25h20v25z M429 135l12-21 12 21z M439 114v-10h4v10z"/>
+          </g>
+          <g fill="#17483d" opacity=".85"><path d="M239 274v-23q0-12 20-23 20 11 20 23v23Z"/><path d="M118 263v-12q0-7 9-12 9 5 9 12v12Z M380 263v-12q0-7 9-12 9 5 9 12v12Z M77 154v-10q4-8 8 0v10Z M437 154v-10q4-8 8 0v10Z"/></g>
+          <path d="M0 282q65-15 126 0t130 0 130 0 134-3v21H0Z" fill="#16483d"/>
+        </svg>
+      </div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="spark">✦</span> مواقيت الصلاة اليومية</div>
+        <h1>صلاتك في وقتها</h1>
+        <p>مواقيت دقيقة حسب موقعك، في كل يوم.</p>
+        <div class="location-row">
+          <button id="locationOpen" class="location-button"><span aria-hidden="true">⌖</span> <span id="locationName">الرياض</span> <span class="chevron">⌄</span></button>
+          <span id="dateLabel" class="date-label"></span>
+        </div>
+      </div>
+    </section>
+    <section class="next-panel" aria-label="الصلاة القادمة">
+      <div class="next-info"><span class="pulse"></span><div><span class="muted">الصلاة القادمة</span><h2 id="nextName">جارٍ الحساب</h2></div></div>
+      <div class="countdown-wrap"><span class="muted">الوقت المتبقي</span><div id="countdown" dir="ltr">--:--:--</div></div>
+    </section>
+    <section class="section" aria-labelledby="todayHeading">
+      <div class="section-head"><div><span class="kicker">اليوم</span><h2 id="todayHeading">مواقيت الصلاة</h2></div><span id="methodLabel" class="badge"></span></div>
+      <div class="prayer-grid" id="prayerGrid"></div>
+      <p class="note">قد تختلف المواقيت قليلًا عن التقويم المحلي. تحقق من مسجدك عند الحاجة.</p>
+    </section>
+    <section class="section panel" id="monthly">
+      <div class="section-head"><div><span class="kicker">التقويم</span><h2>الجدول الشهري</h2></div><button id="exportCsv" class="secondary">تنزيل CSV</button></div>
+      <div class="month-nav"><button id="prevMonth" class="icon-button" aria-label="الشهر السابق">›</button><strong id="monthLabel"></strong><button id="nextMonth" class="icon-button" aria-label="الشهر التالي">‹</button></div>
+      <div class="table-scroll"><table><thead><tr><th>التاريخ</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr></thead><tbody id="monthBody"></tbody></table></div>
+    </section>
+    <section class="section panel qibla-panel" id="qibla">
+      <div><span class="kicker">الاتجاه</span><h2>اتجاه القبلة</h2><p id="qiblaText"></p><p class="note">الزاوية من الشمال الجغرافي باتجاه عقارب الساعة.</p></div>
+      <div class="compass" aria-hidden="true"><span class="north">N</span><span id="needle">▲</span></div>
+    </section>
+  </main>
+  <footer>salati4now <span>•</span> مواقيت الصلاة والقبلة</footer>
+  <dialog id="locationDialog">
+    <form method="dialog" class="dialog-head"><h2>اختيار الموقع</h2><button class="icon-button" aria-label="إغلاق">×</button></form>
+    <button id="geoButton" class="primary">استخدم موقعي الحالي</button>
+    <label for="citySearch">ابحث عن مدينة</label>
+    <input id="citySearch" placeholder="مثال: مكة أو القاهرة" autocomplete="off">
+    <button id="searchButton" class="secondary">بحث</button>
+    <div id="cityResults" class="results"></div>
+    <p id="locationStatus" class="note" role="status"></p>
+  </dialog>
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-head"><h2>الإعدادات</h2><button class="icon-button" aria-label="إغلاق">×</button></form>
+    <label for="method">طريقة الحساب</label><select id="method"></select>
+    <label for="madhab">حساب العصر</label><select id="madhab"><option value="1">الشافعي والمالكي والحنبلي</option><option value="2">الحنفي</option></select>
+    <label for="format">نظام الوقت</label><select id="format"><option value="24">24 ساعة</option><option value="12">12 ساعة</option></select>
+    <label for="highLat">المناطق ذات خطوط العرض العالية</label><select id="highLat"><option value="angle">نسبة زاوية الشفق</option><option value="middle">منتصف الليل</option><option value="seventh">سُبع الليل</option></select>
+    <button id="saveSettings" class="primary">حفظ الإعدادات</button>
+  </dialog>
+</body>
+</html>
